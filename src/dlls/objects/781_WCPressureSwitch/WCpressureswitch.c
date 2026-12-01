@@ -204,8 +204,9 @@ s32 WCPressureSwitch_isObjectOnSwitch(Object* self) {
     returnVal = FALSE;
 
     for (index = 0; index < 10; index++) {
-        if (!objdata->objectsOnSwitch[index])
+        if (!objdata->objectsOnSwitch[index]) {
             continue;
+        }
 
         coord = &objdata->objCoords[index];
         if (objdata->objectsOnSwitch[index]->srt.transl.x == coord->x && 
