@@ -146,13 +146,13 @@ void CFTreasSharpy_obj_Update(Object* self) {
         gDLL_6_AMSFX->vtbl->Play(self, SOUND_23A_SharpClaw_Ugh_Snort, MAX_VOLUME, NULL, NULL, 0, NULL);
         objAnimSet(self, 0x101, 0.0f, 0);
         if (objdata->chuckObj != NULL) {
-            objSendMesg(objdata->chuckObj, 0x11, objdata->chuckObj, (void* ) (s32) objdata->unk8);
+            objSendMesg(objdata->chuckObj, MSG_11, objdata->chuckObj, (void* ) (s32) objdata->unk8);
         }
     }
 }
 
 // offset: 0x5BC | func: 3 | export: 3
-void CFTreasSharpy_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void CFTreasSharpy_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     CFTreasSharpy_Data* objdata = self->data;
     ModelInstance* modelInst;
     MtxF* mtx;
@@ -275,7 +275,7 @@ static s32 CFTreasSharpy_func_9E8(Object* self) {
         xDiff = objdata->chuckObj->srt.transl.x - player->srt.transl.x;
         zDiff = objdata->chuckObj->srt.transl.z - player->srt.transl.z;
         sp44 = mathAtan2f(xDiff, zDiff) & ((s16)0xFFFF);
-        if ((ABS_EXPR((objdata->unk138 - sp44)) < 0x400) && ((SQ(xDiff) + SQ(zDiff)) < distSq)) {
+        if ((M_ABS((objdata->unk138 - sp44)) < 0x400) && ((SQ(xDiff) + SQ(zDiff)) < distSq)) {
             objdata->chuckObj->srt.yaw = objdata->unk138;
             objAnimSet(self, 0x2B, 0.0f, 0);
         } else {
@@ -335,7 +335,7 @@ static s32 CFTreasSharpy_func_9E8(Object* self) {
             objdata->chuckObj->srt.transl.z = objdata->unkC.z;
         } else if (objdata->chuckObj != NULL) {
             mesgArg = (s32) objdata->unk8;
-            objSendMesg(objdata->chuckObj, 0x11, objGetPlayer(), (void* ) mesgArg);
+            objSendMesg(objdata->chuckObj, MSG_11, objGetPlayer(), (void* ) mesgArg);
             objdata->chuckObj = NULL;
         }
         if (objdata->unk13B != 0) {

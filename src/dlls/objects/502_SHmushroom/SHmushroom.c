@@ -175,7 +175,7 @@ void SHmushroom_control(Object* self) {
 		   This can cause a softlock while saving Queen EarthWalker in SwapStone Hollow.
 		*/
 		while (objRecvMesg(self, &outMesgID, NULL, NULL)) {
-			if (outMesgID == 0x7000B) {
+			if (outMesgID == MSG_Item_Collected) {
 				if (self->modelInstIdx == SHmushroom_MODEL_0_Blue_Mushroom) {
 					dinoFoodBag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 16);
 
@@ -271,7 +271,7 @@ void SHmushroom_control(Object* self) {
 void SHmushroom_update(Object *self) { }
 
 // offset: 0x854 | func: 3 | export: 3
-void SHmushroom_print(Object *self, Gfx **gdl, Mtx **mtxs, Vertex **vtxs, Triangle **pols, s8 visibility) { }
+void SHmushroom_print(Object *self, Gfx **gdl, Mtx **mtxs, Vtx **vtxs, DLTri **pols, s8 visibility) { }
 
 // offset: 0x86C | func: 4 | export: 4
 void SHmushroom_free(Object* self, s32 a1) {
@@ -611,9 +611,9 @@ static void SHmushroom_tick_state_machine(Object* self, SHmushroom_Data* objData
 		   @bug: can appear when collecting White Mushrooms before Blue Mushrooms (with no anim object set)
 		*/
 		objSendMesg(player,
-			0x7000A,
+			MSG_Collect_Item,
 			self,
-			(void*)BIT_Tutorial_Collected_Blue_Mushroom
+			(ObjMesg)BIT_Tutorial_Collected_Blue_Mushroom
 		);
 
 		//Set this mushroom's collection gamebit, so it won't reappear

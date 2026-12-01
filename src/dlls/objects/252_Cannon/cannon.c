@@ -147,7 +147,7 @@ dummy_label1: ;
             dll_amSfx->Play(NULL, SOUND_18, MAX_VOLUME, NULL, NULL, 0, NULL);
 
             //Send an object message, then destroy both the attacking object and the cannon
-            objSendMesgMany(OBJCONTROL_Unk54, 0, 0, 0xE0000, self);
+            objSendMesgMany(OBJCONTROL_Unk54, 0, 0, MSG_Clear_Target, self);
             objFreeObject(obj);
             objFreeObject(self);
             return;
@@ -229,7 +229,7 @@ dummy_label3: ;
             dObjectRef = obj;
 
             //Send an object message, then destroy both the attacking object and the cannon
-            objSendMesgMany(OBJCONTROL_Unk54, 0, 0, 0xE0000, self);
+            objSendMesgMany(OBJCONTROL_Unk54, 0, 0, MSG_Clear_Target, self);
             objFreeObject(obj);
             objFreeObject(self);
             return;
@@ -259,7 +259,7 @@ dummy_label3: ;
 void Cannon_update(Object *self) { }
 
 // offset: 0x894 | func: 3 | export: 3
-void Cannon_print(Object *self, Gfx **gdl, Mtx **mtxs, Vertex **vtxs, Triangle **pols, s8 visibility) {
+void Cannon_print(Object *self, Gfx **gdl, Mtx **mtxs, Vtx **vtxs, DLTri **pols, s8 visibility) {
     if (visibility) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }

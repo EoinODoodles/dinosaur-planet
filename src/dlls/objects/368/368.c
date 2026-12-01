@@ -100,7 +100,7 @@ void dll_368_obj_Control(Object* self) {
 void dll_368_obj_Update(Object* self) { }
 
 // offset: 0x39C | func: 3 | export: 3
-void dll_368_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void dll_368_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility != 0) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -141,7 +141,7 @@ static int dll_368_animCallback(Object* self, Object* animObj, AnimObj_Data* ani
             self->unkE0 = 1;
         }
         while (objRecvMesg(self, &mesgID, &sender, NULL) != 0) {
-            if (mesgID == 0xA0005) {
+            if (mesgID == MSG_AnimMesg13) {
                 mainSetBits(BIT_Played_Seq_0041_Scales_Kills_The_Queen, 1);
                 lfxAction(self, self, 0x18, 0, 0, NULL);
             }

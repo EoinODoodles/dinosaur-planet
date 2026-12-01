@@ -220,7 +220,7 @@ void WaterBaddie_obj_Update(Object* self) {
 }
 
 // offset: 0x698 | func: 4 | export: 3
-void WaterBaddie_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void WaterBaddie_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     Baddie* baddie = self->data;
     
     if (visibility && (self->unkDC == 0)) {
@@ -675,7 +675,7 @@ s32 WaterBaddie_logicState0Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 // offset: 0x1E50 | func: 20
 s32 WaterBaddie_logicState1Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->enteredLogicState) {
-        objSendMesg(objGetPlayer(), 0xE0000, self, NULL);
+        objSendMesg(objGetPlayer(), MSG_Clear_Target, self, NULL);
         fsa->target = NULL;
         fsa->unk4.mode = 0;
         fsa->unk33D = 0;

@@ -13,7 +13,6 @@
 #include "sys/objprint.h"
 #include "sys/objtype.h"
 #include "sys/rand.h"
-#include "types.h"
 #include "prevent_bss_reordering.h"
 
 typedef struct {
@@ -264,7 +263,7 @@ void SabreBaddie_obj_Update(Object* self) {
 }
 
 // offset: 0x4A0 | func: 4 | export: 3
-void SabreBaddie_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void SabreBaddie_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility && (self->unkDC == 0)) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -828,7 +827,7 @@ s32 SabreBaddie_logicState4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         self->objhitInfo->unk58 &= ~1;
         self->unkAF |= 8;
     } else if ((gUpdateRate * 4) >= self->opacity) {
-        objSendMesg(objGetPlayer(), 0xE0000, self, NULL);
+        objSendMesg(objGetPlayer(), MSG_Clear_Target, self, NULL);
         return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_5);
     }
 

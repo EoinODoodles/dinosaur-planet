@@ -258,7 +258,7 @@ void CCSH_Shrine_control(Object* self) {
 void CCSH_Shrine_update(Object* self) { }
 
 // offset: 0xC88 | func: 3 | export: 3
-void CCSH_Shrine_print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void CCSH_Shrine_print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility != 0) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -379,10 +379,10 @@ static void CCSH_Shrine_process_obj_messages(Object* self) {
     mesgArg = NULL;
     while (objRecvMesg(self, &mesgID, &sender, &mesgArg) != 0) {
         switch (mesgID) {
-        case 0x30005:
+        case MSG_30005:
             objdata->unk6 = -3;
             break;
-        case 0x30006:
+        case MSG_30006:
             objdata->unk6 = 0x10;
             break;
         }

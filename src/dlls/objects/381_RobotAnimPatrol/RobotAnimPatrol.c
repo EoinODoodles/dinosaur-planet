@@ -306,7 +306,7 @@ void RobotAnimPatrol_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, 
     if (!(objdata->flags & ROBOTANIMPATROL_FLAGS_Destroyed)) {
         modelInst = self->modelInsts[self->modelInstIdx];
         if (visibility != 0) {
-            objprintDrawModel(self, gdl, mtxs, (Vertex** ) vtxs, (Triangle** ) pols, 1.0f);
+            objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
         } else if (!(modelInst->unk34 & 8)) {
             mod_func_8001943C(self, &sp48, 1.0f, 0.0f);
             mod_func_80019730(modelInst, modelInst->model, self, &sp48);
@@ -350,7 +350,7 @@ void RobotAnimPatrol_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, 
                 beamShadow->tr.x = beam->srt.transl.x - (temp_a1[0] * 20.0f);
                 beamShadow->tr.y = beam->srt.transl.y - (temp_a1[1] * 20.0f);
                 beamShadow->tr.z = beam->srt.transl.z - (temp_a1[2] * 20.0f);
-                objprintDrawModel(beam, gdl, mtxs, (Vertex** ) vtxs, (Triangle** ) pols, 1.0f);
+                objprintDrawModel(beam, gdl, mtxs, vtxs, pols, 1.0f);
                 objdata->beam->modelInsts[0]->unk34 &= ~0x8;
             }
             RobotAnimPatrol_gunPrint(self, modelInst, gdl, mtxs, vtxs, pols);
@@ -593,7 +593,7 @@ int RobotAnimPatrol_animCallback(Object* self, Object* animObj, AnimObj_Data* an
         animObjData->unk7A &= ~0x2;
         self->srt.pitch += (200.0f * self->velocity.y);
         self->srt.yaw -= (300.0f * self->velocity.y);
-        self->srt.roll += ABS_EXPR(400.0f * self->velocity.y);
+        self->srt.roll += M_ABS(400.0f * self->velocity.y);
     }
     return ret;
 }
@@ -972,11 +972,11 @@ void RobotAnimPatrol_processObjMessages(Object* self, AnimObj_Data* animObjData)
     objdata = self->data;
     while (objRecvMesg(self, &mesgID, NULL, &mesgArg) != 0) {
         switch (mesgID) {
-        case 15:
+        case MSG_Enter_Windlift:
             objdata->unkAA = 2;
             animObjData->unk7A &= ~1;
             break;
-        case 16:
+        case MSG_Exit_Windlift:
             objdata->crashTick = 1;
             break;
         }
@@ -1015,7 +1015,7 @@ static void RobotAnimPatrol_crashControl(Object* self, RobotAnimPatrol_Data* obj
     }
     self->srt.pitch += (10.0f * self->velocity.y);
     self->srt.yaw -= (30.0f * self->velocity.y);
-    self->srt.roll += ABS_EXPR(self->velocity.y * 40.0f);
+    self->srt.roll += M_ABS(self->velocity.y * 40.0f);
     self->velocity.y -= 0.07f;
     objdata->unkB4 += (objdata->unkAC - self->srt.transl.x) * 0.0625f;
     objdata->unkB8 += (objdata->unkB0 - self->srt.transl.z) * 0.0625f;

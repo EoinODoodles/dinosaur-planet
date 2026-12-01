@@ -227,7 +227,7 @@ void Caictua_obj_Control(Object* self) {
 void Caictua_obj_Update(Object* self) { }
 
 // offset: 0x448 | func: 4 | export: 3
-void Caictua_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void Caictua_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     Baddie* baddie;
     Caictua_DataActual* objData;
 
@@ -780,7 +780,7 @@ s32 Caictua_logicState3Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         objData->unk8 = 0.0f;
         fsa->animState = Caictua_ASTATE_3_Dying;
     } else if (fsa->unk33A) {
-        objSendMesgMany(0, 3, self, 0xE0000, self);
+        objSendMesgMany(0, 3, self, MSG_Clear_Target, self);
         
         //@bug?: freeing before reaching next state, so a collectable won't be dropped?
         if (self->setup == NULL) {

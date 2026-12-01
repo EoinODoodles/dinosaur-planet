@@ -289,7 +289,7 @@ void CFGuardian_obj_Update(Object* self) {
 }
 
 // offset: 0x348 | func: 3 | export: 3
-void CFGuardian_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void CFGuardian_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     CFGuardian_Data* objdata = self->data;
 
     if (visibility != 0) {
@@ -475,7 +475,7 @@ static s32 CFGuardian_control(Object* self) {
                 }
                 self->velocity.y -= 0.12f;
             } else {
-                var_fa0 = ABS_EXPR(self->velocity.y * 400.0f);
+                var_fa0 = M_ABS(self->velocity.y * 400.0f);
                 self->srt.yaw += var_fa0;
                 objdata->animRate = 0.04f;
                 if (mainGetBits(BIT_CRF_Prison_Guardian_Exited_WindLift) != 0) {
@@ -657,7 +657,7 @@ static s32 CFGuardian_control(Object* self) {
     ((DLL_53_movelib*)gTempDLLInsts[1])->vtbl->func0(self, &objdata->movedata);
     while (objRecvMesg(self, &mesgID, NULL, &mesgArg) != 0) {
         switch (mesgID) {
-        case 15:
+        case MSG_Enter_Windlift:
             // enter windlift
             STUBBED_PRINTF(" Guardian In Elevatoe "); // guessed location
             objdata->state = CFGUARDIAN_STATE_InWindLift;
@@ -671,7 +671,7 @@ static s32 CFGuardian_control(Object* self) {
             objdata->talkState = CFGUARDIAN_TALK_Disabled;
             objdata->flags |= CFGUARDIAN_FLAG_1;
             break;
-        case 16:
+        case MSG_Exit_Windlift:
             // exit windlift
             STUBBED_PRINTF("Guardian Out of WindLIft "); // guessed location
             objAnimSet(self, CFGUARDIAN_MODANIM_Idle, 0, 0);

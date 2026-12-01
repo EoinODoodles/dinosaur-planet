@@ -201,7 +201,7 @@ void WGPollenPod_control(Object* self) {
 void WGPollenPod_update(Object *self) { }
 
 // offset: 0x6D0 | func: 4 | export: 3
-void WGPollenPod_print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void WGPollenPod_print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if ((visibility) && (self->unkDC == 0)) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -366,7 +366,7 @@ s32 WGPollenPod_anim_state_3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     if (objData->changedState) {
         objData->changedState = FALSE;
-        objSendMesgMany(0, OBJMSG_SEND_IGNORE_SENDER | OBJMSG_SEND_ALL, self, 0xE0000, self);
+        objSendMesgMany(0, OBJMSG_SEND_IGNORE_SENDER | OBJMSG_SEND_ALL, self, MSG_Clear_Target, self);
         gDLL_33_BaddieControl->vtbl->drop_collectable(self, baddie->unk3E0, -1, 0);
         gDLL_18_objfsa->vtbl->func21(self, fsa, PARTICLE_3C, 0xA, 0);
         baddie->unk3B4 = 0;

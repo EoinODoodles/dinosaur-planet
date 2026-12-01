@@ -16,7 +16,7 @@ void AnimTest_setup(Object *self, ObjSetup *setup, s32 arg2) { }
 void AnimTest_control(Object *self) {
     dll_amSfx->WaterFallsControl();
     if (!objGetSidekick()) {
-        objSendMesgMany(OBJCONTROL_SideSetup, 0, self, 0x11, 0);
+        objSendMesgMany(OBJCONTROL_SideSetup, 0, self, MSG_11, 0);
     }
 }
 
@@ -24,7 +24,7 @@ void AnimTest_control(Object *self) {
 void AnimTest_update(Object *self) { }
 
 // offset: 0xB4 | func: 3 | export: 3
-void AnimTest_print(Object *self, Gfx **gdl, Mtx **mtxs, Vertex **vtxs, Triangle **pols, s8 visibility) {
+void AnimTest_print(Object *self, Gfx **gdl, Mtx **mtxs, Vtx **vtxs, DLTri **pols, s8 visibility) {
     if (visibility) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }

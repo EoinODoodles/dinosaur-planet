@@ -304,7 +304,7 @@ void SnowWorm_obj_Update(Object* self) {
 }
 
 // offset: 0x5A4 | func: 4 | export: 3
-void SnowWorm_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void SnowWorm_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     Baddie* baddie = self->data;
     
     if ((visibility == FALSE) || self->unkDC || (baddie->unk3B6 == 0)) {
@@ -1245,7 +1245,7 @@ s32 SnowWorm_logicState2Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         func_800267A4(self);
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
     } else if (fsa->unk33A) {
-        objSendMesgMany(0, 1 | 2, self, 0xE0000, self);
+        objSendMesgMany(0, 1 | 2, self, MSG_Clear_Target, self);
         if (self->setup == NULL) {
             objFreeObject(self);
         }

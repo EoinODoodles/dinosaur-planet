@@ -293,7 +293,7 @@ void dll_565_obj_Update(Object* self) {
 }
 
 // offset: 0x790 | func: 4 | export: 3
-void dll_565_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility);
+void dll_565_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility);
 #if 1
 #pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/565_DIM_Boss/dll_565_obj_Print.s")
 #else
@@ -301,7 +301,7 @@ void dll_565_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Trian
 static void dll_565_func_2550(Object* self, Baddie* baddie);
 
 //Matched, but needs dll_565_func_2550 static
-void dll_565_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void dll_565_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     Baddie* baddie = self->data;
     
     if ((visibility != 0) && (self->unkDC == 0) && (baddie->unk3B6 != 3)) {
@@ -467,7 +467,7 @@ int dll_565_func_9E4(Object* self, Object* animObj, AnimObj_Data* animData, s8 p
                 objFreeObject(self);
             }
             
-            objSendMesg(objGetPlayer(), 0xE0000, self, NULL);
+            objSendMesg(objGetPlayer(), MSG_Clear_Target, self, NULL);
             mainSetBits(baddie->unk39E, 0);
             mainSetBits(baddie->unk39C, 1);
             mainSetBits(0x210, 1);
@@ -707,7 +707,7 @@ void dll_565_func_14F8(Object* self, ObjFSA_Data* fsa) {
         baddie->unk3A8 = 0;
     }
     
-    objSendMesg(hitBy, 0xE0001, self, NULL);
+    objSendMesg(hitBy, MSG_E0001, self, NULL);
 }
 
 #endif
@@ -1340,7 +1340,7 @@ s32 dll_565_func_3D3C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             objFreeObject(self);
         }
         
-        objSendMesg(objGetPlayer(), 0xE0000, self, 0);
+        objSendMesg(objGetPlayer(), MSG_Clear_Target, self, 0);
         mainSetBits(baddie->unk39E, 0);
         mainSetBits(baddie->unk39C, 1);
     }

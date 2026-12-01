@@ -5,7 +5,6 @@
 #include "dlls/engine/27.h"
 #include "game/objects/object.h"
 #include "dll_def.h"
-#include "types.h"
 
 typedef struct {
 /*000*/ DLL27_Data collision;       //Terrain/HITS data
@@ -15,8 +14,8 @@ typedef struct {
 /*268*/ f32 timer;                  //Self-deletion timer, also used for scale-up speed when growing
 /*26C*/ f32 twigSqueakTimer;        //Random interval between twigs' squeaks
 /*270*/ u8 state;                   //State machine phase
-/*271*/ u8 carryingGold;            //Bitfield flags: carrying a Shiny Nugget when bit0 is set
-/*272*/ u8 flags;                   //Flags for creating leaf/dust particles, or starting deletion timer
+/*271*/ u8 bushFlags;               //`TumbleweedBush_Flags`: tumbleweed carries a Shiny Nugget when bit0 is set
+/*272*/ u8 flags;                   //`Tumbleweed_Flags`: for creating leaf/dust particles, or starting deletion timer
 /*273*/ s8 pad273;
 /*274*/ s16 rollSpeed;              //Rotation speed
 /*276*/ s16 pitchSpeed;             //Rotation speed
@@ -46,7 +45,6 @@ typedef enum {
 } Tumbleweed_States;
 
 typedef enum {
-    Tumbleweed_FLAG_None = 0,
     Tumbleweed_FLAG_Create_Leaves = 1,
     Tumbleweed_FLAG_Create_Dust = 2,
     Tumbleweed_FLAG_Expire = 4
@@ -65,7 +63,7 @@ DLL_INTERFACE(DLL_227_Tumbleweed) {
 /*09*/ void (*Fall)(Object* self);
 /*10*/ void (*GravitateTowardsPoint)(Object* self, Vec3f* point);
 /*11*/ s32 (*IsGravitating)(Object* self);
-/*12*/ void (*StorePlayer)(Object* self, Object* player);
+/*12*/ void (*StorePlayer)(Object* self, Object* player); // TODO: not always player
 };
 
 #define dll_Tumbleweed(obj) (((DLL_227_Tumbleweed*)obj->dll)->vtbl)

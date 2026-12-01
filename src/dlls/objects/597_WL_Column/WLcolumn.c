@@ -119,7 +119,7 @@ void WL_Column_obj_Control(Object* self) {
         
         //Send a message to the player while carried
         if (objData->sendPlayerMessage) {
-            objSendMesg(player, 0x100008, self, (void*)((objData->messageArgHi << 0x10) | (objData->messageArgLo & 0xFFFF)));
+            objSendMesg(player, MSG_Carrying_Object, self, (ObjMesg)((objData->messageArgHi << 0x10) | (objData->messageArgLo & 0xFFFF)));
         }
     }
 }
@@ -128,7 +128,7 @@ void WL_Column_obj_Control(Object* self) {
 void WL_Column_obj_Update(Object* self) { }
 
 // offset: 0x320 | func: 3 | export: 3
-void WL_Column_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void WL_Column_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (self->unkE0) {
         if (visibility != -1) {
             return;

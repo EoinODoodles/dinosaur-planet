@@ -3,7 +3,6 @@
 
 #include "dll_def.h"
 #include "game/objects/object.h"
-#include "types.h"
 
 enum ParticleID {
     PARTICLE_2 = 0x2, //cannon blast
@@ -167,6 +166,7 @@ enum ParticleID {
     /* --- DLL 42 START --- */
     PARTICLE_3B6 = 0x3B6,
     PARTICLE_3B9 = 0x3B9,
+    PARTICLE_3BE = 0x3BE,
     PARTICLE_3C4 = 0x3C4,
     PARTICLE_3C5 = 0x3C5,
     PARTICLE_3DD = 0x3DD,

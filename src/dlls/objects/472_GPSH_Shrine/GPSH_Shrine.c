@@ -19,7 +19,6 @@
 #include "sys/objprint.h"
 #include "sys/objtype.h"
 #include "sys/print.h"
-#include "types.h"
 
 typedef struct {
     s16 testStartRadius;
@@ -351,7 +350,7 @@ void GPSH_Shrine_obj_Control(Object* self) {
 void GPSH_Shrine_obj_Update(Object* self) { }
 
 // offset: 0xF1C | func: 3 | export: 3
-void GPSH_Shrine_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void GPSH_Shrine_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -472,10 +471,10 @@ static void GPSH_Shrine_handleMessages(Object* self) {
     mesg = NULL;
     while (objRecvMesg(self, &mesgID, &mesgSender, &mesg) != 0) {
         switch (mesgID) {
-        case 0x30005:
+        case MSG_30005:
             objdata->volumeASpeed = -3;
             break;
-        case 0x30006:
+        case MSG_30006:
             objdata->volumeASpeed = 0x10;
             break;
         }

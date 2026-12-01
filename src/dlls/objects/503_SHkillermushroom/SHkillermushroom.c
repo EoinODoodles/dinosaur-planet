@@ -303,9 +303,9 @@ void SHkillermushroom_control(Object* self) {
                 //Send message to player, displaying Red Mushroom's tutorial box
                 //@bug: should use unique Red Mushroom tutorial gamebit, not the Blue Mushroom gamebit?
                 objSendMesg(player,
-                    0x7000A,
+                    MSG_Collect_Item,
                     self,
-                    (void*)BIT_Tutorial_Collected_Blue_Mushroom
+                    (ObjMesg)BIT_Tutorial_Collected_Blue_Mushroom
                 );
 
                 objData->state = SHkillermushroom_STATE_10_Hidden;
@@ -391,7 +391,7 @@ void SHkillermushroom_control(Object* self) {
 void SHkillermushroom_update(Object *self) { }
 
 // offset: 0xCE8 | func: 3 | export: 3
-void SHkillermushroom_print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void SHkillermushroom_print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     SHkillermushroom_Data* objData = self->data;
 
     if (visibility) {

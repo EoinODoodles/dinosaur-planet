@@ -155,7 +155,7 @@ void MagicDust_obj_Control(Object* self) {
     //Wait for the "You have picked up a… MAGIC GEM!" sequence to end (if it's active)
     if (objData->flags & MagicDust_FLAG_Tutorial_Sequence) {
         while (objRecvMesg(self, &outMesgID, NULL, NULL)) {
-            if (outMesgID == 0x7000B) {
+            if (outMesgID == MSG_Item_Collected) {
                 MagicDust_collect(self, player, objData);
                 objData->flags &= ~MagicDust_FLAG_Tutorial_Sequence;
             }
@@ -353,7 +353,7 @@ void MagicDust_obj_Control(Object* self) {
             if (mainGetBits(BIT_Tutorial_Magic_Crystal) == 0) {
                 gDLL_3_Animation->vtbl->set_variable_obj(objData->animObjectID, NULL, 0);
                 outMesgID = 0;
-                objSendMesg(player, 0x7000A, self, NULL);
+                objSendMesg(player, MSG_Collect_Item, self, OBJMESG_NONE);
                 mainSetBits(BIT_Tutorial_Magic_Crystal, 1);
                 objData->flags |= MagicDust_FLAG_Tutorial_Sequence;
             } else {
@@ -375,7 +375,7 @@ void MagicDust_obj_Control(Object* self) {
 void MagicDust_obj_Update(Object *self) { }
 
 // offset: 0xF08 | func: 3 | export: 3
-void MagicDust_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void MagicDust_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     //When the MagicDust gem is attached to a MagicPlant, the plant handles drawing the gem instead
     if (visibility && (self->unkC4 == NULL)) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);

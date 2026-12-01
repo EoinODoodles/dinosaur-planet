@@ -89,17 +89,17 @@ void SB_ShipHead_control(Object *self) {
     }
     if (objRecvMesg(self, &outMesgID, &outSender, &outMesgArg)) {
         switch (outMesgID) {
-        case 0x130001:
+        case MSG_AnimMesg21:
             dll = dllLoad(DLL_ID_194, 1);
             ((DLL_194*)dll)->vtbl->base.func0(self, 0, NULL, 1, -1, 8, 0);
             if (dll != NULL) {
                 dllFree(dll);
             }
             break;
-        case 0x130002:
+        case MSG_AnimMesg22:
             sp3B = 1;
             break;
-        case 0x130003:
+        case MSG_130003:
             sp3B = 2;
             break;
         }
@@ -181,7 +181,7 @@ void SB_ShipHead_update(Object *self) {
 }
 
 // offset: 0x7BC | func: 3 | export: 3
-void SB_ShipHead_print(Object *self, Gfx **gdl, Mtx **mtxs, Vertex **vtxs, Triangle **pols, s8 visibility) {
+void SB_ShipHead_print(Object *self, Gfx **gdl, Mtx **mtxs, Vtx **vtxs, DLTri **pols, s8 visibility) {
     SRT transform;
     s16 temp_v1;
     s32 temp_v0;

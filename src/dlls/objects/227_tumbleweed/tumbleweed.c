@@ -14,6 +14,7 @@
 #include "game/objects/interaction_arrow.h"
 #include "game/objects/object_id.h"
 #include "game/objects/setups/103.h"
+#include "game/objects/setups/117.h"
 #include "game/objects/setups/6_Collectable.h"
 #include "sys/gfx/model.h"
 #include "sys/main.h"
@@ -26,7 +27,6 @@
 #include "sys/joypad.h"
 #include "sys/intersect.h"
 #include "game/objects/object.h"
-#include "types.h"
 
 #include "dlls/objects/common/sidekick.h"
 #include "dlls/objects/523_SCcollectables.h"
@@ -70,8 +70,8 @@ void Tumbleweed_obj_Setup(Object* self, Ctrl103_Setup* setup, s32 reset) {
     objData->homeX = self->srt.transl.x;
     objData->homeZ = self->srt.transl.z;
     objData->interactRadius = 2.0f * setup->tumbleweed.interactRadius;
-    objData->carryingGold = setup->tumbleweed.carryingGold;
-    objData->flags = Tumbleweed_FLAG_None;
+    objData->bushFlags = setup->tumbleweed.bushFlags;
+    objData->flags = 0;
     objData->baseScale = self->srt.scale;
     objData->timer = objData->baseScale / mathRnd(200, 500);
     objData->player = 0;
@@ -98,7 +98,7 @@ void Tumbleweed_obj_Setup(Object* self, Ctrl103_Setup* setup, s32 reset) {
         objData->state = Tumbleweed_STATE_Growing_on_Tree;
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
         
-        if (objData->carryingGold & 1) {
+        if (objData->bushFlags & TumbleweedBush_FLAG_1_Carrying_Gold) {
             for (objects = objGetObjects(&index, &count); index < count; index++) {
                 if (objects[index]->id == OBJ_SC_golden_nugge) {
                     
@@ -192,7 +192,7 @@ void Tumbleweed_handleFlags(Object* self) {
         objData->timer = 120.0f;
     }
     
-    objData->flags = Tumbleweed_FLAG_None;
+    objData->flags = 0;
 }
 
 // offset: 0x658 | func: 3
@@ -504,7 +504,7 @@ void Tumbleweed_fleeFromPlayer(Object* self) {
 void Tumbleweed_obj_Update(Object* self) { }
 
 // offset: 0x1524 | func: 6 | export: 3
-void Tumbleweed_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void Tumbleweed_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility > 0) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -522,18 +522,18 @@ void Tumbleweed_obj_Free(Object* self, s32 onlySelf) {
     objData = self->data;
       
     switch (self->id) {
-        case OBJ_Tumbleweed1:
-        case OBJ_Tumbleweed1twig:
-            id = OBJ_TumbleWeedBush1;
-            break;
-        case OBJ_Tumbleweed2:
-        case OBJ_Tumbleweed2twig:
-            id = OBJ_TumbleWeedBush2;
-            break;
-        case OBJ_Tumbleweed3:
-        case OBJ_Tumbleweed3twig:
-            id = OBJ_TumbleWeedBush3;
-            break;
+    case OBJ_Tumbleweed1:
+    case OBJ_Tumbleweed1twig:
+        id = OBJ_TumbleWeedBush1;
+        break;
+    case OBJ_Tumbleweed2:
+    case OBJ_Tumbleweed2twig:
+        id = OBJ_TumbleWeedBush2;
+        break;
+    case OBJ_Tumbleweed3:
+    case OBJ_Tumbleweed3twig:
+        id = OBJ_TumbleWeedBush3;
+        break;
     }
     
     //Find parent tree object
@@ -781,7 +781,7 @@ int Tumbleweed_handleCarryBehaviour(Object* self) {
     //Send message to player object while being carried
     if (objData->beingCarried) {
         messageArg = (objData->carryMessageArgHi << 0x10) | (objData->carryMessageArgLo & 0xFFFF);
-        objSendMesg(player, 0x100008, self, (void*)messageArg);
+        objSendMesg(player, MSG_Carrying_Object, self, (ObjMesg)messageArg);
     }
 
     return FALSE;
@@ -813,15 +813,15 @@ void Tumbleweed_createTwigs(Object* self) {
     Ctrl103_Setup* setup;
 
     switch (self->id) {
-        case OBJ_Tumbleweed1:
-            setup = objAllocSetup(sizeof(Ctrl103_Setup), OBJ_Tumbleweed1twig);
-            break;
-        case OBJ_Tumbleweed2:
-            setup = objAllocSetup(sizeof(Ctrl103_Setup), OBJ_Tumbleweed2twig);
-            break;
-        case OBJ_Tumbleweed3:
-            setup = objAllocSetup(sizeof(Ctrl103_Setup), OBJ_Tumbleweed3twig);
-            break;
+    case OBJ_Tumbleweed1:
+        setup = objAllocSetup(sizeof(Ctrl103_Setup), OBJ_Tumbleweed1twig);
+        break;
+    case OBJ_Tumbleweed2:
+        setup = objAllocSetup(sizeof(Ctrl103_Setup), OBJ_Tumbleweed2twig);
+        break;
+    case OBJ_Tumbleweed3:
+        setup = objAllocSetup(sizeof(Ctrl103_Setup), OBJ_Tumbleweed3twig);
+        break;
     }
     
     setup->base.x = self->srt.transl.x;
@@ -833,7 +833,7 @@ void Tumbleweed_createTwigs(Object* self) {
     setup->tumbleweed.roll = self->srt.roll;
     setup->tumbleweed.pitch = self->srt.pitch;
     setup->tumbleweed.yaw = self->srt.yaw;
-    setup->tumbleweed.carryingGold = 0;
+    setup->tumbleweed.bushFlags = 0;
     setup->tumbleweed.interactRadius = 64.0f;
     objSetupObject(&setup->base, OBJINIT_STANDALONE | OBJINIT_FLAG4, self->mapID, -1, self->parent);
 }

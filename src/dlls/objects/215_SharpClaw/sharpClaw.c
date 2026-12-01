@@ -443,7 +443,7 @@ void SharpClaw_obj_Update(Object* self) {
 }
 
 // offset: 0x68C | func: 4 | export: 3
-void SharpClaw_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void SharpClaw_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     Baddie* baddie;
     SharpClaw_DataActual* objData;
 
@@ -1859,7 +1859,7 @@ s32 SharpClaw_logicState9Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             objFreeObject(self);
         }
 
-        objSendMesg(objGetPlayer(), 0xE0000, self, 0);
+        objSendMesg(objGetPlayer(), MSG_Clear_Target, self, 0);
         return FSA_NEXTSTATE_SYNC(SharpClaw_LSTATE_10_Dead);
     } else {
         return 0;

@@ -108,7 +108,7 @@ void PlacedFood_control(Object* self) {
     
     //Handle storing the food back into the foodbag when re-collected
     while (objRecvMesg(self, &outMessage, NULL, 0)) {
-        if (outMessage == 0x7000B) {
+        if (outMessage == MSG_Item_Collected) {
             switch (self->id) {
             case OBJ_foodbagGreenApp:                         
             case OBJ_foodbagRedApple:
@@ -218,7 +218,7 @@ void PlacedFood_control(Object* self) {
     
     //Handle re-collecting the food
     if (self->unkAF & ARROW_FLAG_1_Interacted) {
-        objSendMesg(objGetPlayer(), 0x7000A, self, (void*)BIT_ALWAYS_1);
+        objSendMesg(objGetPlayer(), MSG_Collect_Item, self, (ObjMesg)BIT_ALWAYS_1);
     }
 }
 
@@ -226,7 +226,7 @@ void PlacedFood_control(Object* self) {
 void PlacedFood_update(Object *self) { }
 
 // offset: 0x838 | func: 3 | export: 3
-void PlacedFood_print(Object *self, Gfx **gdl, Mtx **mtxs, Vertex **vtxs, Triangle **pols, s8 visibility) { }
+void PlacedFood_print(Object *self, Gfx **gdl, Mtx **mtxs, Vtx **vtxs, DLTri **pols, s8 visibility) { }
 
 // offset: 0x850 | func: 4 | export: 4
 void PlacedFood_free(Object *self, s32 onlySelf) { }

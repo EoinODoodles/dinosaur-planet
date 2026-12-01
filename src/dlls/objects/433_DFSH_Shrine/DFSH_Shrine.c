@@ -341,7 +341,7 @@ void DFShrine_obj_Control(Object* self) {
 void DFShrine_obj_Update(Object* self) { }
 
 // offset: 0xE10 | func: 3 | export: 3
-void DFShrine_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void DFShrine_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -457,10 +457,10 @@ static void DFShrine_processObjMessages(Object* self) {
     mesgArg = NULL;
     while (objRecvMesg(self, &mesgID, &sender, &mesgArg)) {
         switch (mesgID) {
-        case 0x30005:
+        case MSG_30005:
             objdata->whisperVolumeRate = -3;
             break;
-        case 0x30006:
+        case MSG_30006:
             objdata->whisperVolumeRate = 0x10;
             break;
         }

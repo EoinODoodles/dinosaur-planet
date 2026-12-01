@@ -13,7 +13,6 @@
 #include "sys/objprint.h"
 #include "sys/rand.h"
 #include "sys/intersect.h"
-#include "types.h"
 
 #include "dlls/objects/210_player.h"
 
@@ -103,7 +102,7 @@ void scarab_control(Object* self) {
     //Handle flags
     if (objData->flags & Scarab_FLAG_Wait_for_Message) {
         while (objRecvMesg(self, &messageID, 0, 0)){
-            if (messageID == 0x7000B) {
+            if (messageID == MSG_Item_Collected) {
                 scarab_collect(self, player, objData);
                 objData->flags &= ~Scarab_FLAG_Wait_for_Message;
             }
@@ -342,7 +341,7 @@ void scarab_control(Object* self) {
             if (!mainGetBits(BIT_Tutorial_Collected_Scarab)) {
                 gDLL_3_Animation->vtbl->set_variable_obj(dSequenceIDs[objData->scarabTypeIndex], 0, 0);
                 messageID = 0;
-                objSendMesg(player, 0x7000A, self, 0);
+                objSendMesg(player, MSG_Collect_Item, self, OBJMESG_NONE);
                 mainSetBits(BIT_Tutorial_Collected_Scarab, 1);
                 objData->flags |= 1;
             } else {
@@ -370,7 +369,7 @@ void scarab_control(Object* self) {
             if (vec3DistanceXZ(&player->globalPosition, &self->globalPosition) < 20.0f) {
                 //Hurt player (unless special Rainbow Scarab immunity gamebit is set!)
                 if (mainGetBits(BIT_Player_Immune_to_Rainbow_Scarabs) == 0) {
-                    objSendMesg(player, 0x60004, self, (void*)1);
+                    objSendMesg(player, MSG_Hurt_Player_Knock_Down_Reverse, self, /*damage*/(ObjMesg)1);
                 }
 
                 //Jolt backwards slightly
@@ -413,7 +412,7 @@ void scarab_control(Object* self) {
 void scarab_update(Object *self) { }
 
 // offset: 0x1170 | func: 3 | export: 3
-void scarab_print(Object* self, Gfx** gfx, Mtx** mtx, Vertex** vtx, Triangle** pols, s8 visibility) {
+void scarab_print(Object* self, Gfx** gfx, Mtx** mtx, Vtx** vtx, DLTri** pols, s8 visibility) {
     Scarab_Data* objData = self->data;
 
     if (objData->destructDelayTimer) {

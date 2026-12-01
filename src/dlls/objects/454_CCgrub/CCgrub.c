@@ -107,7 +107,7 @@ void CCgrub_obj_Control(Object* self) {
     while (objRecvMesg(self, &outMesgID, NULL, NULL)) {
         STUBBED_PRINTF("msg %d\n", outMesgID);
 
-        if (outMesgID == 0x7000B) {
+        if (outMesgID == MSG_Item_Collected) {
             STUBBED_PRINTF("grub has been collected\n");
 
             player = objGetPlayer();
@@ -246,7 +246,7 @@ void CCgrub_obj_Control(Object* self) {
 
     if (self->unkAF & ARROW_FLAG_1_Interacted) {
         // @bug: the gamebit used here is also used for disabling particles!
-        objSendMesg(objGetPlayer(), 0x7000A, self, (void* )BIT_5);
+        objSendMesg(objGetPlayer(), MSG_Collect_Item, self, (ObjMesg)BIT_5);
 
         if (self->curModAnimId != 0) {
             objAnimSet(self, 0, 0.0f, 0);
@@ -275,7 +275,7 @@ static void CCgrub_func_AB0(Object* self, CCgrub_Data* objdata, f32 a2) {
 void CCgrub_obj_Update(Object* self) { }
 
 // offset: 0xB60 | func: 4 | export: 3
-void CCgrub_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void CCgrub_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }

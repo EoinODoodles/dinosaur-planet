@@ -90,7 +90,7 @@ void CCfirecrystal_control(Object* self) {
     case FireCrystal_State_3_Collected:
         while (objRecvMesg(self, &message, 0, 0)){
             switch (message) {
-            case 0x7000B:
+            case MSG_Item_Collected:
                 objData->state = FireCrystal_State_1_Finished;
                 CCfirecrystal_free(self, 0);
             default:
@@ -110,9 +110,9 @@ void CCfirecrystal_control(Object* self) {
             //Have the player scoop up the item, and play a tutorial cutscene if needed
             objSendMesg(
                 objGetPlayer(), 
-                0x7000A, 
+                MSG_Collect_Item, 
                 self, 
-                (void*)BIT_Tutorial_Fire_Crystal
+                (ObjMesg)BIT_Tutorial_Fire_Crystal
             );
         }
         break;
@@ -123,7 +123,7 @@ void CCfirecrystal_control(Object* self) {
 void CCfirecrystal_update(Object *self) { }
 
 // offset: 0x3B4 | func: 3 | export: 3
-void CCfirecrystal_print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void CCfirecrystal_print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     CCfirecrystal_Data* objData = self->data;
     if (visibility && (objData->state != FireCrystal_State_1_Finished)) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);

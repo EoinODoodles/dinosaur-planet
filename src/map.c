@@ -81,8 +81,8 @@ Block *gBlocksToDraw[MAX_BLOCKS];
 s16 gBlocksToDrawIdx;
 Gfx* gMainDL;
 Mtx* gWorldRSPMatrices;
-Vertex* D_800B51D4;
-Triangle* D_800B51D8;
+Vtx* D_800B51D4;
+DLTri* D_800B51D8;
 s16 SHORT_800b51dc;
 s32 UINT_800b51e0;
 Camera* D_800B51E4;
@@ -211,7 +211,7 @@ void blockFree(s32 blockIndex);
 s32 blockTexanimAdd(Texture* tex, u32 renderFlags, s32 animatorID);
 s32 mapShouldObjUnload(Object*);
 void map_func_8004B548(MapHeader*, s32, s32, Object*);
-s32 mapShouldStreamLoadObject(ObjSetup*, s8, MapIDs);
+s32 mapShouldStreamLoadObject(ObjSetup* setup, s8 arg1, s32 mapno);
 s32 mapGetObjLoaded(s32, u32);
 void mapSetObjLoaded(s32 cellIndex_plusBitToCheck, u32 mapIndex, u32 arg2);
 s32 map_func_8004AEFC(s32 mapID, s16 *arg1, s16 searchLimit);
@@ -648,7 +648,7 @@ void trackTick(s32 arg0) {
     lightClearEmitters();
 }
 
-void trackDraw(Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, Vertex** vtxs2, Triangle** pols2) {
+void trackDraw(Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, Vtx** vtxs2, DLTri** pols2) {
     Mtx* mtx;
 
     gMainDL = *gdl;
@@ -4344,7 +4344,7 @@ s32 map_func_8004AEFC(s32 mapID, s16 *arg1, s16 searchLimit) {
     return 0;
 }
 
-s32 mapShouldStreamLoadObject(ObjSetup* setup, s8 arg1, MapIDs mapno) {
+s32 mapShouldStreamLoadObject(ObjSetup* setup, s8 arg1, s32 mapno) {
     s32 scaledX;
     Object* player;
     s32 scaledZOrFlag;

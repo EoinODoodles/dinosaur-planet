@@ -5,7 +5,6 @@
 #include "sys/objmsg.h"
 #include "sys/objanim.h"
 #include "sys/objtype.h"
-#include "types.h"
 
 typedef struct {
     Vec3f home;
@@ -274,7 +273,7 @@ void VampireBat_obj_Control(Object* self) {
 void VampireBat_obj_Update(Object *self) { }
 
 // offset: 0x834 | func: 4 | export: 3
-void VampireBat_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void VampireBat_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility && (self->unkDC == 0)) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -485,7 +484,7 @@ static s32 VampireBat_logicState3Dying(Object* self, ObjFSA_Data* fsa, f32 updat
 
     //When hitting the floor: send a message, advance state, and free self
     if (objData->heightAboveFloor <= 0.0f) {
-        objSendMesgMany(0, OBJMSG_SEND_ALL | OBJMSG_SEND_IGNORE_SENDER, self, 0xE0000, self);
+        objSendMesgMany(0, OBJMSG_SEND_ALL | OBJMSG_SEND_IGNORE_SENDER, self, MSG_Clear_Target, self);
         objFreeObject(self);
         return FSA_NEXTSTATE_SYNC(VampireBat_LSTATE_4_Dead);
     }

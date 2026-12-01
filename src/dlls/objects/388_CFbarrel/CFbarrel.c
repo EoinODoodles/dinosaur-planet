@@ -233,7 +233,7 @@ void CFbarrel_obj_Update(Object* self) {
 }
 
 // offset: 0x92C | func: 3 | export: 3
-void CFbarrel_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void CFbarrel_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     CFbarrel_Data* objdata = self->data;
     if (objdata->explodedTime == 0) {
         if (objdata->isHeld) {
@@ -323,7 +323,7 @@ static void CFbarrel_doPhysics(Object* self) {
             for (resultIdx = 0; resultIdx < numResults; resultIdx++) {
                 height = self->srt.transl.y - results[resultIdx]->y;
                 if (
-                    (height > 0.0f && height < ABS_EXPR(bestHeight)) || 
+                    (height > 0.0f && height < M_ABS(bestHeight)) || 
                     (height <= 0.0f && height > -20.0f)
                 ) {
                     bestHeight = height;
@@ -445,7 +445,7 @@ static void CFbarrel_moveToAttractor(Object* self, s16 arg1, s16 arg2) {
     if (obj == NULL) {
         return;
     }
-    if (ABS_EXPR(obj->srt.transl.y - player->srt.transl.y) < 30.0f) {
+    if (M_ABS(obj->srt.transl.y - player->srt.transl.y) < 30.0f) {
         return;
     }
     xDist = obj->srt.transl.x - self->srt.transl.x;
@@ -521,10 +521,10 @@ static void CFbarrel_processMesgLoop(Object* self) {
     
     while (objRecvMesg(self, &mesgID, NULL, &mesgArg) != 0) {
         switch (mesgID) {
-        case 15:
+        case MSG_Enter_Windlift:
             CFbarrel_setWindLiftState(self, TRUE);
             break;
-        case 16:
+        case MSG_Exit_Windlift:
             CFbarrel_setWindLiftState(self, FALSE);
             break;
         }

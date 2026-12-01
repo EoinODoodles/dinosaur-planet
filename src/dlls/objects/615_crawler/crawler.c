@@ -627,7 +627,7 @@ void crawler_obj_Update(Object* self) {
 }
 
 // offset: 0x1888 | func: 3 | export: 3
-void crawler_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void crawler_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     Crawler_Data* objData = self->data;
     
     if (objData->flags & Crawler_FLAG_Fade_In) {

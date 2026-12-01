@@ -278,7 +278,7 @@ void DBSHshrine_control(Object* self) {
 void DBSHshrine_update(Object *self) { }
 
 // offset: 0xC18 | func: 3 | export: 3
-void DBSHshrine_print(Object *self, Gfx **gdl, Mtx **mtxs, Vertex **vtxs, Triangle **pols, s8 visibility) {
+void DBSHshrine_print(Object *self, Gfx **gdl, Mtx **mtxs, Vtx **vtxs, DLTri **pols, s8 visibility) {
     //@bug? Doesn't check visibility
     objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
 }
@@ -396,12 +396,12 @@ void DBSHshrine_handle_messages(Object* self) {
     
     while (objRecvMesg(self, &message, &sender, (void*)&messageArg) != 0) {
         switch (message) {
-        case 0x30005:
+        case MSG_30005:
             if (vec3Distance(&self->globalPosition, &sender->globalPosition) < 200.0f) {
                 objData->unk6 = -3;
             }
             break;
-        case 0x30006:
+        case MSG_30006:
             if (vec3Distance(&self->globalPosition, &sender->globalPosition) < 200.0f) {
                 objData->unk6 = 0x10;
             }

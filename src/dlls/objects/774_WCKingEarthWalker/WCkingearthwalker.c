@@ -85,7 +85,7 @@ void WCKingEarthWalker_obj_Control(Object* self) {
 void WCKingEarthWalker_obj_Update(Object* self) { }
 
 // offset: 0x260 | func: 3 | export: 3
-void WCKingEarthWalker_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void WCKingEarthWalker_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     WCKingEarthWalker_Data* objData = self->data;
     
     if (visibility) {
@@ -95,7 +95,9 @@ void WCKingEarthWalker_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** v
 }
 
 // offset: 0x2E4 | func: 4 | export: 4
-void WCKingEarthWalker_obj_Free(Object* self, s32 onlySelf) { }
+void WCKingEarthWalker_obj_Free(Object* self, s32 onlySelf) {
+    // @bug: missing mainRemoveTempDLL(DLL_ID_MOVELIB);
+}
 
 // offset: 0x2F4 | func: 5 | export: 5
 u32 WCKingEarthWalker_obj_GetModelFlags(Object* self) {

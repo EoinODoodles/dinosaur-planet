@@ -28,7 +28,7 @@ void CFPerch_obj_Control(Object* self) {
 void CFPerch_obj_Update(Object* self) { }
 
 // offset: 0xD4 | func: 3 | export: 3
-void CFPerch_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) {
+void CFPerch_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     if (visibility) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
@@ -36,7 +36,7 @@ void CFPerch_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Trian
 
 // offset: 0x128 | func: 4 | export: 4
 void CFPerch_obj_Free(Object* self, s32 onlySelf) {
-    objSendMesgMany(OBJ_EnergyGem4, 0, self, 0x40001, 0);
+    objSendMesgMany(OBJ_EnergyGem4, 0, self, MSG_40001, 0);
 }
 
 // offset: 0x178 | func: 5 | export: 5

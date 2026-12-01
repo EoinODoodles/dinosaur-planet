@@ -283,7 +283,7 @@ void dll_331_control(Object* self) {
         gDLL_17_partfx->vtbl->spawn(self, 0x5F3, NULL, 0x10001, -1, NULL);
         if (vec3Distance(&self->globalPosition, &player->globalPosition) < 30.0f) {
             diPrintf("\tHit Krystal\n");
-            objSendMesg(player, 0x60004, self, (void*)1);
+            objSendMesg(player, MSG_Hurt_Player_Knock_Down_Reverse, self, /*damage*/(ObjMesg)1);
             objFreeObject(self);
         }
         if (self->unkE0 <= 0) {
@@ -298,7 +298,7 @@ void dll_331_control(Object* self) {
         gDLL_17_partfx->vtbl->spawn(self, 0x39D, NULL, 0x10001, -1, NULL);
         if (vec3Distance(&self->globalPosition, &player->globalPosition) < 30.0f) {
             diPrintf("\tHit Krystal\n");
-            objSendMesg(player, 0x60004, self, (void*)1);
+            objSendMesg(player, MSG_Hurt_Player_Knock_Down_Reverse, self, /*damage*/(ObjMesg)1);
             objFreeObject(self);
         }
         if ((self->unkE0 <= 0) != 0) {
@@ -637,7 +637,7 @@ s32 dll_331_func_1D34(Object* self, Object* animObj, AnimObj_Data* animObjData, 
 }
 
 // offset: 0x1F2C | func: 4 | export: 3
-void dll_331_print(Object* self, Gfx** arg1, Mtx** arg2, Vertex** arg3, Triangle** arg4, s8 visibility) {
+void dll_331_print(Object* self, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri** arg4, s8 visibility) {
     if (!visibility || self->id == OBJ_DFP_PowerBolt){
         return;
     }

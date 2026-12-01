@@ -265,7 +265,7 @@ void WCSunTempleLaser_obj_Control(Object* self) {
                         
                         if ((objData->unkPlayerMessage == 0) || (objData->unkPlayerMessage == 1)) {
                             //NOTE: casting an SRT* to an Object*, but the player code only reads the SRT portion when handling this message, so it's safe!
-                            objSendMesg(player, 0x60003, (Object*)&objData->playerKnockbackDir, NULL);
+                            objSendMesg(player, MSG_Hurt_Player_Knock_Down, (Object*)&objData->playerKnockbackDir, /*damage*/(ObjMesg)0);
                         }
                         
                         objData->playerZapCooldown = 20;
@@ -283,7 +283,7 @@ void WCSunTempleLaser_obj_Control(Object* self) {
 void WCSunTempleLaser_obj_Update(Object* self) { }
 
 // offset: 0x9E0 | func: 3 | export: 3
-void WCSunTempleLaser_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vertex** vtxs, Triangle** pols, s8 visibility) { }
+void WCSunTempleLaser_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) { }
 
 // offset: 0x9F8 | func: 4 | export: 4
 void WCSunTempleLaser_obj_Free(Object* self, s32 onlySelf) {
