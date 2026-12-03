@@ -8,10 +8,10 @@ _exports:
 .dword DFcavedoor_dtor
 
 # export table
-/*0*/ .dword DFcavedoor_setup
-/*1*/ .dword DFcavedoor_control
-/*2*/ .dword DFcavedoor_update
-/*3*/ .dword DFcavedoor_print
-/*4*/ .dword DFcavedoor_free
-/*5*/ .dword DFcavedoor_get_model_flags
-/*6*/ .dword DFcavedoor_get_data_size
+/*0*/ .dword DFcavedoor_obj_Setup
+/*1*/ .dword DFcavedoor_obj_Control
+/*2*/ .dword DFcavedoor_obj_Update
+/*3*/ .dword DFcavedoor_obj_Print
+/*4*/ .dword DFcavedoor_obj_Free
+/*5*/ .dword DFcavedoor_obj_GetModelFlags
+/*6*/ .dword DFcavedoor_obj_GetDataSize

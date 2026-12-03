@@ -1,12 +1,12 @@
 .text = 0x0:
 DFcavedoor_ctor = 0x0;
 DFcavedoor_dtor = 0xC;
-DFcavedoor_setup = 0x18;
-DFcavedoor_control = 0x48;
-DFcavedoor_update = 0xB0;
-DFcavedoor_print = 0xBC;
-DFcavedoor_free = 0x110;
-DFcavedoor_get_model_flags = 0x120;
-DFcavedoor_get_data_size = 0x130;
+DFcavedoor_obj_Setup = 0x18;
+DFcavedoor_obj_Control = 0x48;
+DFcavedoor_obj_Update = 0xB0;
+DFcavedoor_obj_Print = 0xBC;
+DFcavedoor_obj_Free = 0x110;
+DFcavedoor_obj_GetModelFlags = 0x120;
+DFcavedoor_obj_GetDataSize = 0x130;
 
 .rodata = 0x17C:
